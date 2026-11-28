@@ -1,0 +1,74 @@
+{
+  "object": "chart_data",
+  "category": "subscription",
+  "display_type": "line",
+  "display_name": "Churn",
+  "description": "Churn",
+  "last_computed_at": 1793253600000,
+  "start_date": 1792627200000,
+  "end_date": 1793145600000,
+  "yaxis_currency": "USD",
+  "filtering_allowed": true,
+  "segmenting_allowed": true,
+  "resolution": "day",
+  "values": [
+    [
+      1792627200000,
+      40,
+      0,
+      0.0
+    ],
+    [
+      1792713600000,
+      41,
+      1,
+      2.44
+    ],
+    [
+      1792800000000,
+      41,
+      0,
+      0.0
+    ],
+    [
+      1792886400000,
+      43,
+      0,
+      0.0
+    ],
+    [
+      1792972800000,
+      44,
+      1,
+      2.27
+    ],
+    [
+      1793059200000,
+      44,
+      0,
+      0.0
+    ],
+    [
+      1793145600000,
+      46,
+      0,
+      0.0
+    ]
+  ],
+  "summary": {},
+  "yaxis": "%",
+  "measures": [
+    {
+      "display_name": "Actives",
+      "unit": "#"
+    },
+    {
+      "display_name": "Churned Actives",
+      "unit": "#"
+    },
+    {
+      "display_name": "Churn Rate",
+      "unit": "%"
+    }
+  ]
+}

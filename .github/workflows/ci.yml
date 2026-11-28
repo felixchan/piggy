@@ -1,0 +1,43 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 30
+    env:
+      # The database tests make their own databases (piggy_test_<suite>) on this server.
+      PIGGY_TEST_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/piggy_test
+    steps:
+      - uses: actions/checkout@v4
+      # The pnpm version is the one `packageManager` in package.json names.
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      # The worker's database tests open sealed secrets: a throwaway key, made for this run.
+      - run: echo "PIGGY_SECRET_KEY=$(openssl rand -base64 32)" >> "$GITHUB_ENV"
+      - run: pnpm test:db

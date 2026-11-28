@@ -1,0 +1,113 @@
+{
+  "data": [
+    {
+      "type": "subscriptionOfferCodes",
+      "id": "oc-0106",
+      "attributes": {
+        "name": "promo-lyra",
+        "customerEligibilities": [
+          "NEW"
+        ],
+        "offerEligibility": "STACK_WITH_INTRO_OFFERS",
+        "duration": "ONE_MONTH",
+        "offerMode": "FREE_TRIAL",
+        "numberOfPeriods": 1,
+        "totalNumberOfCodes": 500,
+        "active": true,
+        "autoRenewEnabled": true
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/subscriptionOfferCodes/oc-0106"
+      }
+    },
+    {
+      "type": "subscriptionOfferCodes",
+      "id": "oc-0107",
+      "attributes": {
+        "name": "promo-atlas",
+        "customerEligibilities": [
+          "NEW"
+        ],
+        "offerEligibility": "STACK_WITH_INTRO_OFFERS",
+        "duration": "ONE_MONTH",
+        "offerMode": "FREE_TRIAL",
+        "numberOfPeriods": 1,
+        "totalNumberOfCodes": 500,
+        "active": true,
+        "autoRenewEnabled": true
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/subscriptionOfferCodes/oc-0107"
+      }
+    },
+    {
+      "type": "subscriptionOfferCodes",
+      "id": "oc-0108",
+      "attributes": {
+        "name": "promo-iris",
+        "customerEligibilities": [
+          "NEW"
+        ],
+        "offerEligibility": "STACK_WITH_INTRO_OFFERS",
+        "duration": "ONE_MONTH",
+        "offerMode": "FREE_TRIAL",
+        "numberOfPeriods": 1,
+        "totalNumberOfCodes": 500,
+        "active": true,
+        "autoRenewEnabled": true
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/subscriptionOfferCodes/oc-0108"
+      }
+    },
+    {
+      "type": "subscriptionOfferCodes",
+      "id": "oc-0109",
+      "attributes": {
+        "name": "promo-juno",
+        "customerEligibilities": [
+          "NEW"
+        ],
+        "offerEligibility": "STACK_WITH_INTRO_OFFERS",
+        "duration": "ONE_MONTH",
+        "offerMode": "FREE_TRIAL",
+        "numberOfPeriods": 1,
+        "totalNumberOfCodes": 500,
+        "active": true,
+        "autoRenewEnabled": true
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/subscriptionOfferCodes/oc-0109"
+      }
+    },
+    {
+      "type": "subscriptionOfferCodes",
+      "id": "oc-0120",
+      "attributes": {
+        "name": "promo-old",
+        "customerEligibilities": [
+          "NEW"
+        ],
+        "offerEligibility": "STACK_WITH_INTRO_OFFERS",
+        "duration": "ONE_MONTH",
+        "offerMode": "FREE_TRIAL",
+        "numberOfPeriods": 1,
+        "totalNumberOfCodes": 500,
+        "active": false,
+        "autoRenewEnabled": true
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/subscriptionOfferCodes/oc-0120"
+      }
+    }
+  ],
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/subscriptions/6740000002/offerCodes?cursor=Ng"
+  },
+  "meta": {
+    "paging": {
+      "total": 11,
+      "limit": 6
+    }
+  }
+}

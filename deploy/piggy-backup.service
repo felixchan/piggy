@@ -1,0 +1,51 @@
+# Piggy's nightly backup: backup.sh, as the user
+# `postgres`, who reaches the database over the local socket with no
+# password. It dumps `piggy`, restores the dump into a scratch database to
+# prove it opens, encrypts it to the public key in /etc/piggy/backup.env,
+# puts it in the S3 bucket (whose lifecycle keeps 90 days; the key can't
+# list or delete), and pings the heartbeat last.
+#
+# Started by piggy-backup.timer; by hand: `systemctl start piggy-backup`.
+# Installed by provision.sh. Its run: `journalctl -u piggy-backup -n 60`.
+
+[Unit]
+Description=Piggy's backup (dump, restore check, age, S3, heartbeat)
+After=network-online.target postgresql.service
+Wants=network-online.target
+Requires=postgresql.service
+
+[Service]
+Type=oneshot
+User=postgres
+Group=postgres
+# root:root, mode 600: PIGGY_BACKUP_RECIPIENT, PIGGY_BACKUP_BUCKET,
+# AWS_REGION, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY and
+# PIGGY_BACKUP_HEARTBEAT, read by systemd; the script sees them in its environment only.
+EnvironmentFile=/etc/piggy/backup.env
+ExecStart=/usr/local/lib/piggy/backup.sh
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=piggy-backup
+MemoryMax=512M
+
+# The dump lives in this unit's private /tmp, and nowhere else on the box.
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallArchitectures=native
+UMask=0077

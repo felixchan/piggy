@@ -1,0 +1,8 @@
+{
+  "id": "inv-0001",
+  "onboardingUrl": "https://app-sandbox.mercury.com/recipient-onboarding/inv-0001",
+  "status": "created",
+  "expiresAt": "2026-11-29T15:00:00Z",
+  "recipientId": null,
+  "contactEmail": "maya@example.com"
+}

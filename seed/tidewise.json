@@ -1,0 +1,77 @@
+{
+  "project": {
+    "slug": "tidewise",
+    "name": "Tidewise",
+    "hue": "sky",
+    "context": {
+      "countries": ["us", "au", "gb", "ca", "nz"],
+      "competitors": [
+        { "appStoreId": "1060878359", "name": "UVLens - UV Index" },
+        { "appStoreId": "1100568288", "name": "UV Index Widget - Worldwide" }
+      ],
+      "terms": [
+        "uv index",
+        "tide times",
+        "tide chart",
+        "tide times free",
+        "surf forecast",
+        "beach weather"
+      ],
+      "momentTags": ["sun", "season"]
+    }
+  },
+  "watches": [
+    {
+      "name": "Tidewise · store search",
+      "tool": "appstore-search",
+      "cron": "0 7 * * *",
+      "timezone": "America/Los_Angeles"
+    },
+    {
+      "name": "Tidewise · store suggestions",
+      "tool": "appstore-suggestions",
+      "cron": "5 7 * * *",
+      "timezone": "America/Los_Angeles"
+    },
+    {
+      "name": "Tidewise · competitors",
+      "tool": "appstore-app",
+      "cron": "10 7 * * *",
+      "timezone": "America/Los_Angeles"
+    },
+    {
+      "name": "Tidewise · competitor reviews",
+      "tool": "appstore-reviews",
+      "cron": "15 7 * * *",
+      "timezone": "America/Los_Angeles",
+      "countries": ["us"]
+    },
+    {
+      "name": "Tidewise · web suggestions",
+      "tool": "web-suggestions",
+      "cron": "20 7 * * *",
+      "timezone": "America/Los_Angeles"
+    }
+  ],
+  "listing": {
+    "locale": "en-US",
+    "countries": ["us"],
+    "version": {
+      "fields": {
+        "name": "Tidewise: Tide Times & Charts",
+        "subtitle": "The beach's tides and UV index",
+        "keywords": "widget,reminder,surf,fishing,sun,moon,swell,forecast,weather"
+      },
+      "note": "a sample's first draft"
+    }
+  },
+  "program": {
+    "goHost": "go.example.com",
+    "creatorsHost": "creators.example.com",
+    "agreementVersion": "v0"
+  },
+  "theme": {
+    "source": "portal/tidewise/theme.css, a sample's",
+    "readOn": "2026-11-28"
+  }
+}

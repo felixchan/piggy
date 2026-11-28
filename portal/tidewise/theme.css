@@ -1,0 +1,85 @@
+/*
+ * Tidewise's theme, as the portal reads it: a sample. A real app copies the
+ * :root block and the @font-face rules of its own site's stylesheet here;
+ * the seed reads this file into the project's theme.
+ */
+:root {
+  --scheme: light;
+  --ground: #f5f8fa;
+  --text: #13232f;
+  --muted: #5c6f7c;
+  --hairline: #d9e2e8;
+  --wash: #e9f0f4;
+  --accent: #2f7fa8;
+  --font-sans:
+    "Geist", "Geist Fallback", system-ui, -apple-system, "Segoe UI", "Helvetica", "Arial",
+    sans-serif;
+  --font-mono:
+    "Geist Mono", "Geist Mono Fallback", ui-monospace, "SFMono-Regular", "Menlo", "Consolas",
+    monospace;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --type-display-size: clamp(2rem, calc(2rem + (100vw - 20rem) * 0.02222), 3rem);
+  --type-display-line: 1.04;
+  --type-display-tracking: -0.04em;
+  --type-title-size: clamp(1.875rem, calc(1.875rem + (100vw - 20rem) * 0.01389), 2.5rem);
+  --type-title-line: 1.15;
+  --type-title-tracking: -0.025em;
+  --type-lead-size: 1.25rem;
+  --type-lead-line: 1.45;
+  --type-body-size: 1.0625rem;
+  --type-body-line: 1.6;
+  --type-label-size: 0.75rem;
+  --type-label-line: 1.4;
+  --type-label-tracking: 0.12em;
+  --type-small-size: 0.875rem;
+  --type-small-line: 1.5;
+  --underline-offset: 0.22em;
+  --measure-prose: 68ch;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --margin: 1.25rem;
+  --column: 40rem;
+  --rhythm: clamp(3.5rem, calc(3.5rem + (100vw - 20rem) * 0.05556), 6rem);
+  --hairline-width: 1px;
+  --corner: 6px;
+  --stroke-focus: 2px;
+  --focus-offset: 3px;
+}
+
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/geist-variable.woff2") format("woff2");
+  font-weight: 300 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial"), local("Helvetica");
+  size-adjust: 105.3%;
+  ascent-override: 95.44%;
+  descent-override: 28.01%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/geistmono-variable.woff2") format("woff2");
+  font-weight: 300 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono Fallback";
+  src: local("Courier New"), local("Menlo");
+  size-adjust: 100%;
+  ascent-override: 100.5%;
+  descent-override: 29.5%;
+  line-gap-override: 0%;
+}

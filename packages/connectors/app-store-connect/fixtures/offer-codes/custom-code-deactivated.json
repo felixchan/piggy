@@ -1,0 +1,11 @@
+{
+  "data": {
+    "type": "subscriptionOfferCodeCustomCodes",
+    "id": "occ-0001",
+    "attributes": {
+      "customCode": "MAYA",
+      "numberOfCodes": 25000,
+      "active": false
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "errors": {
+    "message": "A transaction to this recipient for this amount was made in the last 24 hours."
+  }
+}

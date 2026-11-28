@@ -1,0 +1,26 @@
+{
+  "rows": [
+    {
+      "keys": ["2026-10-26", "uv index sydney", "aus"],
+      "clicks": 2,
+      "impressions": 70,
+      "ctr": 0.02857142857142857,
+      "position": 7
+    },
+    {
+      "keys": ["2026-10-26", "sunscreen reminder", "usa"],
+      "clicks": 1,
+      "impressions": 25,
+      "ctr": 0.04,
+      "position": 11
+    },
+    {
+      "keys": ["2026-10-27", "uv index sydney", "aus"],
+      "clicks": 3,
+      "impressions": 30,
+      "ctr": 0.1,
+      "position": 3
+    }
+  ],
+  "responseAggregationType": "byProperty"
+}

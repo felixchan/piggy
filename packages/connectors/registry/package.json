@@ -1,0 +1,25 @@
+{
+  "name": "@piggy/connectors",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@piggy/connector-app-store-connect": "workspace:*",
+    "@piggy/connector-gmail": "workspace:*",
+    "@piggy/connector-mercury": "workspace:*",
+    "@piggy/connector-revenuecat": "workspace:*",
+    "@piggy/connector-search-console": "workspace:*",
+    "@piggy/connector-ses": "workspace:*",
+    "@piggy/core": "workspace:*",
+    "@piggy/creators": "workspace:*"
+  },
+  "devDependencies": {
+    "vitest": "5.0.5"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "txn-0001",
+  "status": "pending",
+  "amount": -34,
+  "createdAt": "2026-10-30T15:00:00Z",
+  "postedAt": null,
+  "estimatedDeliveryDate": "2026-11-03",
+  "counterpartyName": "Maya",
+  "note": "payout:recorded"
+}

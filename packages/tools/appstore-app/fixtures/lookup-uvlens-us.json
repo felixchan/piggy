@@ -1,0 +1,52 @@
+{
+  "resultCount": 1,
+  "results": [
+    {
+      "trackId": 1060878359,
+      "bundleId": "com.spark64.uvlens.mobile",
+      "trackName": "UVLens - UV Index",
+      "sellerName": "ElementX Limited",
+      "artistId": 931762478,
+      "primaryGenreName": "Health & Fitness",
+      "genres": [
+        "Health & Fitness",
+        "Weather"
+      ],
+      "price": 0.0,
+      "currency": "USD",
+      "averageUserRating": 3.31148,
+      "userRatingCount": 244,
+      "userRatingCountForCurrentVersion": 244,
+      "version": "3.17.0",
+      "releaseNotes": "Enhanced widgets with more layouts to choose from. See when to cover up at a glance, right from your home screen. A new tab bar that matches the rest of your iPhone. And UVLens is now ready for iPhone Duo, on both the outer and inner displays. Plus small fixes and improvements.",
+      "releaseDate": "2016-06-21T06:13:06Z",
+      "currentVersionReleaseDate": "2026-10-27T02:16:38Z",
+      "minimumOsVersion": "16.4",
+      "fileSizeBytes": "74110976",
+      "contentAdvisoryRating": "4+",
+      "languageCodesISO2A": [
+        "EN",
+        "FR",
+        "DE",
+        "IT",
+        "JA",
+        "KO",
+        "PT",
+        "RU",
+        "ZH",
+        "ES"
+      ],
+      "description": "Exposure to the sun's ultraviolet (UV) radiation can damage your skin, cause sunburn and increase your risk of skin cancer. UVLens helps keep you and your family sun safe, showing you when to take care outside.\n\nFeatures:\n• Plan the best time to be outside\nSee the UV index forecast for the day, and when to cover up or seek shade.\n\n• Find your burn risk\nTake a short skin type quiz to see how quickly you could burn without sunscreen. It's an estimate: skin can be damaged before it burns.\n\n• Sunscreen reminder\nGet reminded when it's time to reapply.\n\n• Widget\nSee the current UV and your burn risk right from your home screen.\n\nAbout\nFind out more about the app at www.uvlens.com",
+      "screenshotUrls": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/21/72/67/21726755-a8d7-c703-b8f5-31e489c613e2/01_iphone_home.jpg/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/85/96/36/859636b3-d30a-96f1-6a57-4437c0fb5bdc/02_iphone_burn.jpg/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/2a/e3/b2/2ae3b253-3cf3-6461-9c85-9708c6e5c848/03_iphone_quiz.jpg/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ed/c1/91/edc191c9-4db5-3859-1d50-1ced69457176/04_iphone_reminder.jpg/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ad/2e/cb/ad2ecb6f-e092-3b8b-ce47-6bbac791bc76/05_iphone_widget.jpg/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/08/07/f5/0807f563-cbf1-d7b3-07be-1338e5b0da84/06_iphone_tomorrow.jpg/320x480bb.jpg"
+      ],
+      "artworkUrl512": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/be/bc/85/bebc85d9-4d17-0378-ce5a-dfd753539e1d/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+      "trackViewUrl": "https://apps.apple.com/us/app/uvlens-uv-index/id1060878359?uo=4"
+    }
+  ]
+}

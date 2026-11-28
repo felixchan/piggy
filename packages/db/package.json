@@ -1,0 +1,39 @@
+{
+  "name": "@piggy/db",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema": "./src/schema/index.ts",
+    "./env": "./src/env.ts",
+    "./migrate": "./src/migrate.ts",
+    "./testing": "./src/testing.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --project unit --passWithNoTests",
+    "test:db": "vitest run --project db",
+    "generate": "drizzle-kit generate",
+    "migrate": "tsx src/scripts/migrate.ts",
+    "bundle": "node ../../deploy/bundle.mjs src/scripts/migrate-box.ts dist/migrate.mjs && cp -R migrations dist/migrations"
+  },
+  "dependencies": {
+    "@piggy/core": "workspace:*",
+    "@piggy/creators": "workspace:*",
+    "@piggy/door": "workspace:*",
+    "@piggy/links": "workspace:*",
+    "@piggy/listing": "workspace:*",
+    "@piggy/mail": "workspace:*",
+    "@piggy/outreach": "workspace:*",
+    "@piggy/tool-moments": "workspace:*",
+    "drizzle-orm": "0.45.4",
+    "pg": "8.23.1",
+    "pg-boss": "12.38.0"
+  },
+  "devDependencies": {
+    "@types/pg": "8.23.1",
+    "drizzle-kit": "0.31.11",
+    "tsx": "4.23.15",
+    "vitest": "5.0.5"
+  }
+}

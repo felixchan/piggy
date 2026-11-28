@@ -1,0 +1,26 @@
+# Postgres for Piggy on a clean machine: `docker compose up -d`.
+# The port, user, password and database are the ones .env.example's
+# DATABASE_URL and PIGGY_TEST_DATABASE_URL name, so the Supabase CLI's stack
+# (`pnpm stack:up`) and this one are interchangeable. Use one, not both: they
+# share the port.
+name: piggy
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    ports:
+      - "127.0.0.1:55322:5432"
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  postgres:

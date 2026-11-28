@@ -1,0 +1,22 @@
+{
+  "name": "@piggy/importer-revenuecat",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@piggy/connector-revenuecat": "workspace:*",
+    "@piggy/core": "workspace:*",
+    "@piggy/earnings": "workspace:*",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@piggy/fetch": "workspace:*",
+    "vitest": "5.0.5"
+  }
+}

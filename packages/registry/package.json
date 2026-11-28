@@ -1,0 +1,25 @@
+{
+  "name": "@piggy/registry",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@piggy/core": "workspace:*",
+    "@piggy/tool-appstore-app": "workspace:*",
+    "@piggy/tool-appstore-reviews": "workspace:*",
+    "@piggy/tool-appstore-search": "workspace:*",
+    "@piggy/tool-appstore-suggestions": "workspace:*",
+    "@piggy/tool-keyword-field": "workspace:*",
+    "@piggy/tool-moments": "workspace:*",
+    "@piggy/tool-web-suggestions": "workspace:*"
+  },
+  "devDependencies": {
+    "vitest": "5.0.5"
+  }
+}

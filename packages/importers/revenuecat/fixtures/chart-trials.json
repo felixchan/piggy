@@ -1,0 +1,52 @@
+{
+  "object": "chart_data",
+  "category": "subscription",
+  "display_type": "line",
+  "display_name": "Active Trials",
+  "description": "Active Trials",
+  "last_computed_at": 1793253600000,
+  "start_date": 1792627200000,
+  "end_date": 1793145600000,
+  "yaxis_currency": "USD",
+  "filtering_allowed": true,
+  "segmenting_allowed": true,
+  "resolution": "day",
+  "values": [
+    [
+      1792627200000,
+      12
+    ],
+    [
+      1792713600000,
+      13
+    ],
+    [
+      1792800000000,
+      15
+    ],
+    [
+      1792886400000,
+      14
+    ],
+    [
+      1792972800000,
+      14
+    ],
+    [
+      1793059200000,
+      13
+    ],
+    [
+      1793145600000,
+      15
+    ]
+  ],
+  "summary": {},
+  "yaxis": "#",
+  "measures": [
+    {
+      "display_name": "Active Trials",
+      "unit": "#"
+    }
+  ]
+}

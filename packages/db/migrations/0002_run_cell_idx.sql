@@ -1,0 +1,1 @@
+CREATE INDEX "run_cell_idx" ON "run" USING btree ("tool_id",lower("input"->>'term'),("input"->>'country'),"queued_at" desc,"id" desc);

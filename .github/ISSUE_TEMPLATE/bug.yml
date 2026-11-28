@@ -1,0 +1,39 @@
+name: Bug
+description: Something Piggy does wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: A vulnerability goes privately, as SECURITY.md says, never here.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what Piggy did instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce it
+      description: The steps from a fresh `pnpm db:seed`, if you can.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Commit
+      description: The output of `git rev-parse --short HEAD`.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Where it runs
+      description: Your OS, `node -v`, `pnpm -v`, and the Postgres you use.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: The relevant output, with every key and address removed.
+      render: text

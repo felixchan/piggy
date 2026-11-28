@@ -1,0 +1,35 @@
+{
+  "data": {
+    "type": "subscriptionOfferCodes",
+    "id": "oc-0200",
+    "attributes": {
+      "name": "summer-trial",
+      "customerEligibilities": [
+        "NEW",
+        "EXPIRED"
+      ],
+      "offerEligibility": "STACK_WITH_INTRO_OFFERS",
+      "duration": "ONE_MONTH",
+      "offerMode": "FREE_TRIAL",
+      "numberOfPeriods": 1,
+      "totalNumberOfCodes": 0,
+      "active": true,
+      "autoRenewEnabled": true
+    },
+    "relationships": {
+      "subscription": {
+        "links": {
+          "related": "https://api.appstoreconnect.apple.com/v1/subscriptionOfferCodes/oc-0200/subscription"
+        }
+      },
+      "prices": {
+        "links": {
+          "related": "https://api.appstoreconnect.apple.com/v1/subscriptionOfferCodes/oc-0200/prices"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/subscriptionOfferCodes/oc-0200"
+    }
+  }
+}

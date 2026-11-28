@@ -1,0 +1,36 @@
+{
+  "object": "list",
+  "items": [
+    {
+      "object": "subscription",
+      "id": "sub1a2b3c4d5b",
+      "customer_id": "$RCAnonymousID:9a8b7c6d5e4f40312a1b0c9d8e7f6a5b",
+      "original_customer_id": "$RCAnonymousID:9a8b7c6d5e4f40312a1b0c9d8e7f6a5b",
+      "product_id": "prod1a2b3c4d5e",
+      "starts_at": 1792454400000,
+      "current_period_starts_at": 1792454400000,
+      "current_period_ends_at": 1823990400000,
+      "ends_at": null,
+      "gives_access": true,
+      "pending_payment": false,
+      "auto_renewal_status": "will_renew",
+      "status": "active",
+      "total_revenue_in_usd": {
+        "currency": "USD",
+        "gross": 0,
+        "commission": 0,
+        "tax": 0,
+        "proceeds": 0
+      },
+      "presented_offering_id": "ofrnge1a2b3c4d5",
+      "environment": "production",
+      "store": "app_store",
+      "store_subscription_identifier": "2000000700000001",
+      "ownership": "purchased",
+      "country": "AU",
+      "management_url": "https://apps.apple.com/account/subscriptions"
+    }
+  ],
+  "next_page": null,
+  "url": "/v2/projects/proj1ab2c3d4/customers/$RCAnonymousID:9a8b7c6d5e4f40312a1b0c9d8e7f6a5b/subscriptions"
+}

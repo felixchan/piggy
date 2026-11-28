@@ -1,0 +1,1 @@
+ALTER TYPE "public"."creator_stage" ADD VALUE 'not_a_fit';

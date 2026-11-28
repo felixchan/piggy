@@ -1,0 +1,21 @@
+{
+  "name": "@piggy/tool-appstore-suggestions",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@piggy/core": "workspace:*",
+    "@piggy/suggestions": "workspace:*",
+    "plist": "5.0.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "vitest": "5.0.5"
+  }
+}

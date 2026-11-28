@@ -1,0 +1,73 @@
+{
+  "data": [
+    {
+      "type": "subscriptionOfferCodes",
+      "id": "oc-0001",
+      "attributes": {
+        "name": "partners",
+        "customerEligibilities": [
+          "NEW"
+        ],
+        "offerEligibility": "STACK_WITH_INTRO_OFFERS",
+        "duration": "ONE_MONTH",
+        "offerMode": "FREE_TRIAL",
+        "numberOfPeriods": 1,
+        "totalNumberOfCodes": 500,
+        "active": true,
+        "autoRenewEnabled": true
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/subscriptionOfferCodes/oc-0001"
+      }
+    },
+    {
+      "type": "subscriptionOfferCodes",
+      "id": "oc-0002",
+      "attributes": {
+        "name": "winter-sale",
+        "customerEligibilities": [
+          "NEW"
+        ],
+        "offerEligibility": "STACK_WITH_INTRO_OFFERS",
+        "duration": "ONE_MONTH",
+        "offerMode": "FREE_TRIAL",
+        "numberOfPeriods": 1,
+        "totalNumberOfCodes": 500,
+        "active": true,
+        "autoRenewEnabled": true
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/subscriptionOfferCodes/oc-0002"
+      }
+    },
+    {
+      "type": "subscriptionOfferCodes",
+      "id": "oc-0003",
+      "attributes": {
+        "name": "spring-launch",
+        "customerEligibilities": [
+          "NEW"
+        ],
+        "offerEligibility": "STACK_WITH_INTRO_OFFERS",
+        "duration": "TWO_WEEKS",
+        "offerMode": "FREE_TRIAL",
+        "numberOfPeriods": 1,
+        "totalNumberOfCodes": 500,
+        "active": false,
+        "autoRenewEnabled": true
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/subscriptionOfferCodes/oc-0003"
+      }
+    }
+  ],
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/subscriptions/6740000001/offerCodes"
+  },
+  "meta": {
+    "paging": {
+      "total": 3,
+      "limit": 50
+    }
+  }
+}

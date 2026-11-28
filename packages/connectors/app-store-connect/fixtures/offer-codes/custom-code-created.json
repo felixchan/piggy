@@ -1,0 +1,22 @@
+{
+  "data": {
+    "type": "subscriptionOfferCodeCustomCodes",
+    "id": "occ-0001",
+    "attributes": {
+      "customCode": "NOVA",
+      "numberOfCodes": 25000,
+      "createdDate": "2026-10-30",
+      "active": true
+    },
+    "relationships": {
+      "offerCode": {
+        "links": {
+          "related": "https://api.appstoreconnect.apple.com/v1/subscriptionOfferCodeCustomCodes/occ-0001/offerCode"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/subscriptionOfferCodeCustomCodes/occ-0001"
+    }
+  }
+}

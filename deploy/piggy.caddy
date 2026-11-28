@@ -1,0 +1,85 @@
+# Piggy's site at the front door: the console, its api and
+# the door, on one host. The host is not written here; it is PIGGY_DOMAIN in
+# /etc/caddy/piggy.env, which provision.sh writes and the caddy service
+# reads (its drop-in, caddy.service.d/piggy.conf).
+#
+# Installed to /etc/caddy/sites/piggy.caddy by provision.sh, and imported by
+# the root /etc/caddy/Caddyfile (`import /etc/caddy/sites/*.caddy`), which
+# another app's site may share. The creators' portal's hosts are the second
+# block: PIGGY_PORTAL_HOSTS in the same /etc/caddy/piggy.env, every
+# project's go and creators hosts, comma between (go.example.com,
+# creators.example.com, say). Their DNS is the owner's: each an A record to
+# the droplet.
+#
+# Check: `caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile`
+# with every /etc/caddy/*.env in the environment; reload: `systemctl reload caddy`.
+
+{$PIGGY_DOMAIN} {
+	# The console is never framed by another site, a file is read as the type it
+	# is sent as, and no address in it travels in a Referer to another site.
+	header {
+		X-Frame-Options DENY
+		Referrer-Policy same-origin
+		X-Content-Type-Options nosniff
+	}
+	# HTTPS is automatic: Caddy asks Let's Encrypt for the host's certificate
+	# once its DNS points here, and renews it.
+
+	# Every answer compressed when the client accepts it: the console's
+	# files, the api's JSON and the door's alike.
+	encode zstd gzip
+
+	# The api (its health, its webhooks, Better Auth) and the door, to the
+	# server on the loopback.
+	@api path /api/* /mcp /mcp/*
+	handle @api {
+		reverse_proxy 127.0.0.1:4311
+	}
+
+	# Everything else is the console, as Vite builds it: a path that is no
+	# file is the app's own route, so it answers index.html.
+	handle {
+		root * /srv/piggy/console
+		# Vite names its assets by their content: kept for ever. The HTML is asked again.
+		@hashed path /assets/*
+		@mutable not path /assets/*
+		header @hashed Cache-Control "public, max-age=31536000, immutable"
+		header @mutable Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+
+	log {
+		output file /var/log/caddy/piggy.access.log {
+			roll_size 50MiB
+			roll_keep 5
+		}
+	}
+}
+
+# The creators' portal: every project's code pages and creators'
+# hosts, one server that chooses the project by the request's host, which
+# Caddy passes through, with the visitor's address in X-Forwarded-For (the
+# code page's limits keep only its keyed hash).
+{$PIGGY_PORTAL_HOSTS} {
+	encode zstd gzip
+
+	header {
+		# The portal's pages are the app's, never framed by anyone else's.
+		X-Frame-Options DENY
+		# Same-origin only: a link or a token never travels in a Referer to
+		# another site, and a form posted here still carries its Origin, which
+		# the portal checks.
+		Referrer-Policy same-origin
+		X-Content-Type-Options nosniff
+	}
+
+	reverse_proxy 127.0.0.1:4312
+
+	log {
+		output file /var/log/caddy/piggy-portal.access.log {
+			roll_size 50MiB
+			roll_keep 5
+		}
+	}
+}

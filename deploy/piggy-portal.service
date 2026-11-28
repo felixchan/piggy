@@ -1,0 +1,65 @@
+# The creators' portal as a service: the one bundled file
+# deploy.sh copies up, under Node, as the user `piggy`, its settings from
+# /etc/piggy/piggy.env, behind Caddy on the loopback. It answers every
+# project's code pages and creators' hosts (go.example.com,
+# creators.example.com), each chosen by the request's host, and reads the
+# database through the same queries as the api. It never sets
+# PIGGY_ALLOW_DRAFT_AGREEMENT: no creator signs a draft on the box.
+#
+# Installed to /etc/systemd/system/piggy-portal.service by provision.sh.
+# Logs: `journalctl -u piggy-portal -f`. Restarted by deploy.sh.
+
+[Unit]
+Description=Piggy's creators' portal (the apps' go and creators hosts, behind Caddy on 127.0.0.1:4312)
+After=network-online.target postgresql.service
+Wants=network-online.target postgresql.service
+# Until the first deploy there is nothing to run; provision.sh enables the unit anyway.
+ConditionPathExists=/srv/piggy/portal/portal.mjs
+
+[Service]
+Type=simple
+User=piggy
+Group=piggy
+WorkingDirectory=/srv/piggy/portal
+# root:root, mode 600: systemd reads it before dropping to `piggy`; the process never can.
+EnvironmentFile=/etc/piggy/piggy.env
+Environment=NODE_ENV=production
+# Names of the portal's own, which the settings file never sets, so these lines hold.
+Environment=PIGGY_PORTAL_PORT=4312
+# Each project's terms, agreements, rules, mark and fonts, carried beside the bundle.
+Environment=PIGGY_PORTAL_FILES=/srv/piggy/portal/files
+ExecStart=/usr/bin/node /srv/piggy/portal/portal.mjs
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=piggy-portal
+# Its share of a box it may share with another app.
+MemoryMax=256M
+
+# Hardening, as the api has it. The process reads its own files, reaches
+# Postgres on the loopback, and writes nothing.
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallArchitectures=native
+UMask=0077
+# Not MemoryDenyWriteExecute: V8's compiler writes executable memory, and Node will not start under it.
+
+[Install]
+WantedBy=multi-user.target

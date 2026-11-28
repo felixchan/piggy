@@ -1,0 +1,58 @@
+# Piggy's worker as a service: the one bundled file deploy.sh
+# copies up, under Node, as the user `piggy`, its settings from
+# /etc/piggy/piggy.env. It runs the queued runs and imports (pg-boss, in
+# Postgres) and fires the watches' and imports' schedules. It listens on nothing.
+#
+# Installed to /etc/systemd/system/piggy-worker.service by provision.sh.
+# Logs: `journalctl -u piggy-worker -f`. Restarted by deploy.sh.
+
+[Unit]
+Description=Piggy's worker (the runs, the imports and their schedules)
+After=network-online.target postgresql.service
+Wants=network-online.target postgresql.service
+# Until the first deploy there is nothing to run; provision.sh enables the unit anyway.
+ConditionPathExists=/srv/piggy/worker/worker.mjs
+
+[Service]
+Type=simple
+User=piggy
+Group=piggy
+WorkingDirectory=/srv/piggy/worker
+# root:root, mode 600: systemd reads it before dropping to `piggy`; the process never can.
+EnvironmentFile=/etc/piggy/piggy.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node /srv/piggy/worker/worker.mjs
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=piggy-worker
+# Its share of a box it may share with another app.
+MemoryMax=512M
+
+# Hardening. The process reads its own file, reaches
+# Postgres on the loopback and the outside over HTTPS (the gentle fetch), and writes nothing.
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallArchitectures=native
+UMask=0077
+# Not MemoryDenyWriteExecute: V8's compiler writes executable memory, and Node will not start under it.
+
+[Install]
+WantedBy=multi-user.target

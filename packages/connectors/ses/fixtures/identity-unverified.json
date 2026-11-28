@@ -1,0 +1,21 @@
+{
+  "IdentityType": "DOMAIN",
+  "FeedbackForwardingStatus": true,
+  "VerifiedForSendingStatus": false,
+  "VerificationStatus": "PENDING",
+  "DkimAttributes": {
+    "SigningEnabled": true,
+    "Status": "PENDING",
+    "Tokens": [
+      "abcdefghijklmnopqrstuvwxyz234567",
+      "bcdefghijklmnopqrstuvwxyz234567a",
+      "cdefghijklmnopqrstuvwxyz234567ab"
+    ],
+    "SigningAttributesOrigin": "AWS_SES",
+    "NextSigningKeyLength": "RSA_2048_BIT",
+    "CurrentSigningKeyLength": "RSA_2048_BIT",
+    "LastKeyGenerationTimestamp": "2026-10-31T00:00:00Z"
+  },
+  "Policies": {},
+  "Tags": []
+}

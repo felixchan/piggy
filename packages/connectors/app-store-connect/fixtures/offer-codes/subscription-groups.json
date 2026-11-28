@@ -1,0 +1,48 @@
+{
+  "data": [
+    {
+      "type": "subscriptionGroups",
+      "id": "21500001",
+      "attributes": { "referenceName": "Tidewise" },
+      "relationships": {
+        "subscriptions": {
+          "data": [
+            { "type": "subscriptions", "id": "6740000001" },
+            { "type": "subscriptions", "id": "6740000002" }
+          ]
+        }
+      },
+      "links": { "self": "https://api.appstoreconnect.apple.com/v1/subscriptionGroups/21500001" }
+    }
+  ],
+  "included": [
+    {
+      "type": "subscriptions",
+      "id": "6740000001",
+      "attributes": {
+        "name": "Tidewise Monthly",
+        "productId": "tidewise.monthly",
+        "familySharable": false,
+        "state": "READY_TO_SUBMIT",
+        "subscriptionPeriod": "ONE_MONTH",
+        "reviewNote": null,
+        "groupLevel": 1
+      }
+    },
+    {
+      "type": "subscriptions",
+      "id": "6740000002",
+      "attributes": {
+        "name": "Tidewise Yearly",
+        "productId": "tidewise.yearly",
+        "familySharable": false,
+        "state": "READY_TO_SUBMIT",
+        "subscriptionPeriod": "ONE_YEAR",
+        "reviewNote": null,
+        "groupLevel": 1
+      }
+    }
+  ],
+  "links": { "self": "https://api.appstoreconnect.apple.com/v1/apps/6450000000/subscriptionGroups?include=subscriptions" },
+  "meta": { "paging": { "total": 1, "limit": 50 } }
+}

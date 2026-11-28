@@ -1,0 +1,14 @@
+# Piggy's backup, nightly at 03:30 UTC. Persistent: a night
+# the box was off runs when it comes back. Installed and enabled by provision.sh.
+# When it next runs: `systemctl list-timers piggy-backup.timer`.
+
+[Unit]
+Description=Piggy's nightly backup, 03:30 UTC
+
+[Timer]
+OnCalendar=*-*-* 03:30:00 UTC
+Persistent=true
+Unit=piggy-backup.service
+
+[Install]
+WantedBy=timers.target

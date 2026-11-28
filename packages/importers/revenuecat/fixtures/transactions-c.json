@@ -1,0 +1,29 @@
+{
+  "object": "list",
+  "items": [
+    {
+      "object": "subscription_transaction",
+      "id": "2000000700000005",
+      "purchased_at": 1792918800000,
+      "product_store_identifier": "tidewise.weekly",
+      "revenue_in_local_currency": {
+        "currency": "USD",
+        "gross": 4.99,
+        "commission": 0.75,
+        "tax": 0,
+        "proceeds": 4.24
+      },
+      "revenue_in_usd": {
+        "currency": "USD",
+        "gross": 4.99,
+        "commission": 0.75,
+        "tax": 0,
+        "proceeds": 4.24
+      },
+      "expiration_date": 1792919100000,
+      "effective_expiration_date": 1792919100000
+    }
+  ],
+  "next_page": null,
+  "url": "/v2/projects/proj1ab2c3d4/subscriptions/sub1a2b3c4d5c/transactions"
+}

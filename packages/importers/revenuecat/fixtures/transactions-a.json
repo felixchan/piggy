@@ -1,0 +1,73 @@
+{
+  "object": "list",
+  "items": [
+    {
+      "object": "subscription_transaction",
+      "id": "2000000700000001",
+      "purchased_at": 1788253200000,
+      "product_store_identifier": "tidewise.monthly",
+      "revenue_in_local_currency": {
+        "currency": "USD",
+        "gross": 0,
+        "commission": 0.0,
+        "tax": 0,
+        "proceeds": 0.0
+      },
+      "revenue_in_usd": {
+        "currency": "USD",
+        "gross": 0,
+        "commission": 0.0,
+        "tax": 0,
+        "proceeds": 0.0
+      },
+      "expiration_date": 1788858000000,
+      "effective_expiration_date": 1788858000000
+    },
+    {
+      "object": "subscription_transaction",
+      "id": "2000000700000002",
+      "purchased_at": 1788858000000,
+      "product_store_identifier": "tidewise.monthly",
+      "revenue_in_local_currency": {
+        "currency": "USD",
+        "gross": 9.99,
+        "commission": 1.5,
+        "tax": 0,
+        "proceeds": 8.49
+      },
+      "revenue_in_usd": {
+        "currency": "USD",
+        "gross": 9.99,
+        "commission": 1.5,
+        "tax": 0,
+        "proceeds": 8.49
+      },
+      "expiration_date": 1791450000000,
+      "effective_expiration_date": 1791450000000
+    },
+    {
+      "object": "subscription_transaction",
+      "id": "2000000700000003",
+      "purchased_at": 1791450000000,
+      "product_store_identifier": "tidewise.monthly",
+      "revenue_in_local_currency": {
+        "currency": "USD",
+        "gross": 9.99,
+        "commission": 1.5,
+        "tax": 0,
+        "proceeds": 8.49
+      },
+      "revenue_in_usd": {
+        "currency": "USD",
+        "gross": 9.99,
+        "commission": 1.5,
+        "tax": 0,
+        "proceeds": 8.49
+      },
+      "expiration_date": 1794128400000,
+      "effective_expiration_date": 1794128400000
+    }
+  ],
+  "next_page": null,
+  "url": "/v2/projects/proj1ab2c3d4/subscriptions/sub1a2b3c4d5a/transactions"
+}

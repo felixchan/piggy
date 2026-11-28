@@ -1,0 +1,23 @@
+/*
+ * The console's one stylesheet: Tailwind, shadcn's base, the self-hosted
+ * Geist faces, and the tokens. Nothing else styles a screen.
+ */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "./tokens.css";
+
+/* Tailwind reads the classes in the kit and in the console. */
+@source "../";
+@source "../../../../apps/console/src";
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}

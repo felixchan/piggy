@@ -1,0 +1,45 @@
+{
+  "name": "@piggy/worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --clear-screen=false src/main.ts",
+    "start": "tsx src/main.ts",
+    "bundle": "node ../../deploy/bundle.mjs src/main.ts dist/worker.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --project unit --passWithNoTests",
+    "test:db": "vitest run --project db"
+  },
+  "dependencies": {
+    "@piggy/connections": "workspace:*",
+    "@piggy/connector-app-store-connect": "workspace:*",
+    "@piggy/connector-mercury": "workspace:*",
+    "@piggy/connector-gmail": "workspace:*",
+    "@piggy/connector-ses": "workspace:*",
+    "@piggy/connectors": "workspace:*",
+    "@piggy/core": "workspace:*",
+    "@piggy/creators": "workspace:*",
+    "@piggy/db": "workspace:*",
+    "@piggy/door": "workspace:*",
+    "@piggy/earnings": "workspace:*",
+    "@piggy/fetch": "workspace:*",
+    "@piggy/importers": "workspace:*",
+    "@piggy/imports": "workspace:*",
+    "@piggy/outreach": "workspace:*",
+    "@piggy/registry": "workspace:*",
+    "@piggy/secrets": "workspace:*",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@piggy/api": "workspace:*",
+    "@piggy/connector-revenuecat": "workspace:*",
+    "@piggy/connector-search-console": "workspace:*",
+    "@piggy/importer-app-store-connect": "workspace:*",
+    "@piggy/importer-revenuecat": "workspace:*",
+    "@piggy/importer-search-console": "workspace:*",
+    "@piggy/ledger-sample": "workspace:*",
+    "@piggy/tool-appstore-search": "workspace:*",
+    "tsx": "4.23.15",
+    "vitest": "5.0.5"
+  }
+}

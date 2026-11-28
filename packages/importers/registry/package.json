@@ -1,0 +1,22 @@
+{
+  "name": "@piggy/importers",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@piggy/connectors": "workspace:*",
+    "@piggy/core": "workspace:*",
+    "@piggy/importer-app-store-connect": "workspace:*",
+    "@piggy/importer-revenuecat": "workspace:*",
+    "@piggy/importer-search-console": "workspace:*"
+  },
+  "devDependencies": {
+    "vitest": "5.0.5"
+  }
+}

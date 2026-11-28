@@ -1,0 +1,91 @@
+{
+  "object": "list",
+  "items": [
+    {
+      "object": "customer",
+      "id": "$RCAnonymousID:4f0c2a9d7b1e4c3a8e6d5b2a1c0f9e8d",
+      "project_id": "proj1ab2c3d4",
+      "first_seen_at": 1788220800000,
+      "last_seen_at": 1793145600000,
+      "last_seen_app_version": "1.0.0",
+      "last_seen_country": "US",
+      "last_seen_platform": "iOS",
+      "last_seen_platform_version": "26.0",
+      "active_entitlements": {
+        "object": "list",
+        "items": [
+          {
+            "object": "customer.active_entitlement",
+            "entitlement_id": "entla1b2c3d4e5",
+            "expires_at": 1794096000000
+          }
+        ],
+        "next_page": null,
+        "url": "/v2/projects/proj1ab2c3d4/customers/$RCAnonymousID:4f0c2a9d7b1e4c3a8e6d5b2a1c0f9e8d/active_entitlements"
+      },
+      "attributes": {
+        "object": "list",
+        "items": [
+          {
+            "object": "customer.attribute",
+            "name": "$email",
+            "value": "jane.roe@example.com",
+            "updated_at": 1788220800000
+          },
+          {
+            "object": "customer.attribute",
+            "name": "$displayName",
+            "value": "Jane Roe",
+            "updated_at": 1788220800000
+          }
+        ],
+        "next_page": null,
+        "url": "/v2/projects/proj1ab2c3d4/customers/$RCAnonymousID:4f0c2a9d7b1e4c3a8e6d5b2a1c0f9e8d/attributes"
+      }
+    },
+    {
+      "object": "customer",
+      "id": "$RCAnonymousID:9a8b7c6d5e4f40312a1b0c9d8e7f6a5b",
+      "project_id": "proj1ab2c3d4",
+      "first_seen_at": 1788220800000,
+      "last_seen_at": 1793145600000,
+      "last_seen_app_version": "1.0.0",
+      "last_seen_country": "US",
+      "last_seen_platform": "iOS",
+      "last_seen_platform_version": "26.0",
+      "active_entitlements": {
+        "object": "list",
+        "items": [
+          {
+            "object": "customer.active_entitlement",
+            "entitlement_id": "entla1b2c3d4e5",
+            "expires_at": 1794096000000
+          }
+        ],
+        "next_page": null,
+        "url": "/v2/projects/proj1ab2c3d4/customers/$RCAnonymousID:9a8b7c6d5e4f40312a1b0c9d8e7f6a5b/active_entitlements"
+      },
+      "attributes": {
+        "object": "list",
+        "items": [
+          {
+            "object": "customer.attribute",
+            "name": "$email",
+            "value": "john.doe@example.com",
+            "updated_at": 1788220800000
+          },
+          {
+            "object": "customer.attribute",
+            "name": "$displayName",
+            "value": "John Doe",
+            "updated_at": 1788220800000
+          }
+        ],
+        "next_page": null,
+        "url": "/v2/projects/proj1ab2c3d4/customers/$RCAnonymousID:9a8b7c6d5e4f40312a1b0c9d8e7f6a5b/attributes"
+      }
+    }
+  ],
+  "next_page": "/v2/projects/proj1ab2c3d4/customers?starting_after=$RCAnonymousID:9a8b7c6d5e4f40312a1b0c9d8e7f6a5b",
+  "url": "/v2/projects/proj1ab2c3d4/customers"
+}

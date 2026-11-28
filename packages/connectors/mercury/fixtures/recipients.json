@@ -1,0 +1,10 @@
+{
+  "recipients": [
+    {
+      "id": "rcp-0001",
+      "name": "Maya",
+      "emails": ["maya@example.com"],
+      "status": "active"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+packages:
+  - apps/*
+  - packages/*
+  - packages/tools/*
+  - packages/connectors/*
+  - packages/importers/*
+allowBuilds:
+  esbuild: true
+minimumReleaseAgeExclude:
+  - lucide-react@1.64.0

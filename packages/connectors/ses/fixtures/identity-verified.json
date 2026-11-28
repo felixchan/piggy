@@ -1,0 +1,26 @@
+{
+  "IdentityType": "DOMAIN",
+  "FeedbackForwardingStatus": true,
+  "VerifiedForSendingStatus": true,
+  "VerificationStatus": "SUCCESS",
+  "DkimAttributes": {
+    "SigningEnabled": true,
+    "Status": "SUCCESS",
+    "Tokens": [
+      "abcdefghijklmnopqrstuvwxyz234567",
+      "bcdefghijklmnopqrstuvwxyz234567a",
+      "cdefghijklmnopqrstuvwxyz234567ab"
+    ],
+    "SigningAttributesOrigin": "AWS_SES",
+    "NextSigningKeyLength": "RSA_2048_BIT",
+    "CurrentSigningKeyLength": "RSA_2048_BIT",
+    "LastKeyGenerationTimestamp": "2026-10-31T00:00:00Z"
+  },
+  "MailFromAttributes": {
+    "MailFromDomain": "mail.example.com",
+    "MailFromDomainStatus": "SUCCESS",
+    "BehaviorOnMxFailure": "USE_DEFAULT_VALUE"
+  },
+  "Policies": {},
+  "Tags": []
+}

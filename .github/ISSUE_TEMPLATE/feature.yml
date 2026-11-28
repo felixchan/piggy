@@ -1,0 +1,24 @@
+name: Feature
+description: Something Piggy should do.
+labels: [feature]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you need
+      description: The job you are trying to do, and what stops you today.
+    validations:
+      required: true
+  - type: textarea
+    id: shape
+    attributes:
+      label: Its shape
+      description: >-
+        Is it a tool, a connector, an importer, or a change to a page or the
+        machinery? Say which service it reads, if any, and how gently it can
+        be read.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Anything you tried or considered instead.

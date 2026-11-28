@@ -1,0 +1,4 @@
+Date	App Name	App Apple Identifier	Event	Download Type	App Version	Device	Platform Version	Source Type	Page Type	App Download Date	Territory	Counts	Unique Devices
+2026-10-27	Tidewise	1476097583	Install	First-time download	1.0	iPhone	iOS 26.0	App Store search	Product page	2026-10-27	US	18	18
+2026-10-27	Tidewise	1476097583	Delete	First-time download	1.0	iPhone	iOS 26.0	App Store search	Product page	2026-10-20	US	6	6
+2026-10-28	Tidewise	1476097583	Delete	Redownload	1.0	iPhone	iOS 26.1	App Store browse	No page		AU	5	5

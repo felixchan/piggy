@@ -1,0 +1,26 @@
+{
+  "rows": [
+    {
+      "keys": ["2026-10-26", "https://example.com/cities/sydney", "aus"],
+      "clicks": 3,
+      "impressions": 120,
+      "ctr": 0.025,
+      "position": 8.5
+    },
+    {
+      "keys": ["2026-10-26", "https://example.com/cities/sydney", "usa"],
+      "clicks": 1,
+      "impressions": 40,
+      "ctr": 0.025,
+      "position": 12
+    },
+    {
+      "keys": ["2026-10-26", "https://example.com/", "usa"],
+      "clicks": 4,
+      "impressions": 30,
+      "ctr": 0.13333333333333333,
+      "position": 3.2
+    }
+  ],
+  "responseAggregationType": "byPage"
+}

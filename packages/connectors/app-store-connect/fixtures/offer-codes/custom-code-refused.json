@@ -1,0 +1,14 @@
+{
+  "errors": [
+    {
+      "id": "8f2c5a1e-0d5e-4c55-9d3e-2f1b0a9c7e11",
+      "status": "409",
+      "code": "ENTITY_ERROR.ATTRIBUTE.INVALID.DUPLICATE",
+      "title": "The provided entity includes an attribute with a value that has already been used",
+      "detail": "The custom code 'MAYA' is already in use.",
+      "source": {
+        "pointer": "/data/attributes/customCode"
+      }
+    }
+  ]
+}

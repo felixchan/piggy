@@ -1,0 +1,62 @@
+{
+  "name": "@piggy/api",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./proposals": "./src/proposals/index.ts",
+    "./testing": "./src/testing.ts",
+    "./auth": "./src/auth.ts"
+  },
+  "scripts": {
+    "dev": "tsx watch --clear-screen=false src/main.ts",
+    "start": "PORT=${PORT:-4310} PIGGY_CONSOLE_DIST=../console/dist tsx src/main.ts",
+    "bundle": "node ../../deploy/bundle.mjs src/main.ts dist/server.mjs src/scripts/owner-create.ts dist/owner-create.mjs && cp -R ../../playbooks dist/playbooks",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --project unit",
+    "test:db": "vitest run --project db",
+    "owner:create": "tsx src/scripts/owner-create.ts",
+    "seed": "tsx src/scripts/seed.ts"
+  },
+  "dependencies": {
+    "@hono/mcp": "0.3.5",
+    "@hono/node-server": "2.1.5",
+    "@hono/zod-validator": "0.9.1",
+    "@piggy/board": "workspace:*",
+    "@piggy/connections": "workspace:*",
+    "@piggy/connector-app-store-connect": "workspace:*",
+    "@piggy/connector-gmail": "workspace:*",
+    "@piggy/connectors": "workspace:*",
+    "@piggy/core": "workspace:*",
+    "@piggy/creators": "workspace:*",
+    "@piggy/db": "workspace:*",
+    "@piggy/door": "workspace:*",
+    "@piggy/earnings": "workspace:*",
+    "@piggy/fetch": "workspace:*",
+    "@piggy/importers": "workspace:*",
+    "@piggy/imports": "workspace:*",
+    "@piggy/links": "workspace:*",
+    "@piggy/listing": "workspace:*",
+    "@piggy/mail": "workspace:*",
+    "@piggy/metrics": "workspace:*",
+    "@piggy/outreach": "workspace:*",
+    "@piggy/registry": "workspace:*",
+    "@piggy/secrets": "workspace:*",
+    "@piggy/tool-appstore-app": "workspace:*",
+    "@piggy/tool-appstore-reviews": "workspace:*",
+    "@piggy/tool-appstore-search": "workspace:*",
+    "@piggy/tool-appstore-suggestions": "workspace:*",
+    "@piggy/tool-moments": "workspace:*",
+    "@piggy/tool-web-suggestions": "workspace:*",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "better-auth": "1.7.14",
+    "hono": "4.13.14",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@piggy/connector-revenuecat": "workspace:*",
+    "@piggy/importer-revenuecat": "workspace:*",
+    "tsx": "4.23.15",
+    "vitest": "5.0.5"
+  }
+}

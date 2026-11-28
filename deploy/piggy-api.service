@@ -1,0 +1,60 @@
+# Piggy's api as a service: the one bundled file deploy.sh
+# copies up, under Node, as the user `piggy`, its settings from
+# /etc/piggy/piggy.env, behind Caddy on the loopback. It serves `/api` and
+# the door, `/mcp`; Caddy serves the console's files itself.
+#
+# Installed to /etc/systemd/system/piggy-api.service by provision.sh.
+# Logs: `journalctl -u piggy-api -f`. Restarted by deploy.sh.
+
+[Unit]
+Description=Piggy's api (/api and /mcp, behind Caddy on 127.0.0.1:4311)
+After=network-online.target postgresql.service
+Wants=network-online.target postgresql.service
+# Until the first deploy there is nothing to run; provision.sh enables the unit anyway.
+ConditionPathExists=/srv/piggy/api/server.mjs
+
+[Service]
+Type=simple
+User=piggy
+Group=piggy
+WorkingDirectory=/srv/piggy/api
+# root:root, mode 600: systemd reads it before dropping to `piggy`; the process never can.
+EnvironmentFile=/etc/piggy/piggy.env
+Environment=NODE_ENV=production
+# The playbooks the bundle carries beside it.
+Environment=PIGGY_PLAYBOOKS=/srv/piggy/api/playbooks
+ExecStart=/usr/bin/node /srv/piggy/api/server.mjs
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=piggy-api
+# Its share of a box it may share with another app.
+MemoryMax=512M
+
+# Hardening. The process reads its own file, reaches
+# Postgres on the loopback and the outside over HTTPS, and writes nothing.
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallArchitectures=native
+UMask=0077
+# Not MemoryDenyWriteExecute: V8's compiler writes executable memory, and Node will not start under it.
+
+[Install]
+WantedBy=multi-user.target

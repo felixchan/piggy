@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "base-nova",
+  "rsc": false,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "src/styles/tokens.css",
+    "baseColor": "neutral",
+    "cssVariables": true
+  },
+  "iconLibrary": "lucide",
+  "aliases": {
+    "components": "@piggy/ui/components",
+    "utils": "@piggy/ui/lib/utils",
+    "hooks": "@piggy/ui/hooks",
+    "lib": "@piggy/ui/lib",
+    "ui": "@piggy/ui/components"
+  }
+}

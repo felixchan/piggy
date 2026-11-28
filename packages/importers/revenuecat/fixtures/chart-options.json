@@ -1,0 +1,40 @@
+{
+  "object": "chart_options",
+  "resolutions": [
+    {
+      "id": "0",
+      "display_name": "day"
+    },
+    {
+      "id": "1",
+      "display_name": "week"
+    },
+    {
+      "id": "2",
+      "display_name": "month"
+    }
+  ],
+  "segments": [
+    {
+      "object": "chart_segment_option",
+      "id": "country",
+      "display_name": "Country",
+      "group_display_name": "Geography"
+    }
+  ],
+  "filters": [
+    {
+      "object": "chart_filter_option",
+      "id": "country",
+      "display_name": "Country",
+      "group_display_name": "Geography",
+      "options": [
+        {
+          "id": "US",
+          "display_name": "United States"
+        }
+      ]
+    }
+  ],
+  "user_selectors": {}
+}

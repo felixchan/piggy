@@ -1,0 +1,48 @@
+# Piggy's migrations, run once per deploy: the bundled
+# `migrate.mjs` and the copy of `migrations/` beside it, as the user
+# `piggy`, on the DATABASE_URL in /etc/piggy/piggy.env. A unit, so the
+# settings stay root-only: deploy.sh may start it (sudoers, provision.sh) but
+# never read them. `systemctl start` waits for it and fails when it fails.
+#
+# Installed to /etc/systemd/system/piggy-migrate.service by provision.sh.
+# Its output: `journalctl -u piggy-migrate -n 20`.
+
+[Unit]
+Description=Piggy's migrations (deploy.sh starts it before restarting the api)
+After=network-online.target postgresql.service
+Wants=postgresql.service
+ConditionPathExists=/srv/piggy/migrations/migrate.mjs
+
+[Service]
+Type=oneshot
+User=piggy
+Group=piggy
+WorkingDirectory=/srv/piggy/migrations
+EnvironmentFile=/etc/piggy/piggy.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node /srv/piggy/migrations/migrate.mjs
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=piggy-migrate
+MemoryMax=256M
+
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallArchitectures=native
+UMask=0077

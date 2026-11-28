@@ -1,0 +1,74 @@
+{
+  "object": "chart_data",
+  "category": "subscription",
+  "display_type": "line",
+  "display_name": "Refund Rate",
+  "description": "Refund Rate",
+  "last_computed_at": 1793253600000,
+  "start_date": 1792627200000,
+  "end_date": 1793145600000,
+  "yaxis_currency": "USD",
+  "filtering_allowed": true,
+  "segmenting_allowed": true,
+  "resolution": "day",
+  "values": [
+    [
+      1792627200000,
+      2,
+      0,
+      0.0
+    ],
+    [
+      1792713600000,
+      1,
+      0,
+      0.0
+    ],
+    [
+      1792800000000,
+      0,
+      0,
+      null
+    ],
+    [
+      1792886400000,
+      2,
+      1,
+      50.0
+    ],
+    [
+      1792972800000,
+      1,
+      0,
+      0.0
+    ],
+    [
+      1793059200000,
+      0,
+      0,
+      null
+    ],
+    [
+      1793145600000,
+      3,
+      0,
+      0.0
+    ]
+  ],
+  "summary": {},
+  "yaxis": "%",
+  "measures": [
+    {
+      "display_name": "Transactions",
+      "unit": "#"
+    },
+    {
+      "display_name": "Refunds",
+      "unit": "#"
+    },
+    {
+      "display_name": "Refund Rate",
+      "unit": "%"
+    }
+  ]
+}

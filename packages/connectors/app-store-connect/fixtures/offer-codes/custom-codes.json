@@ -1,0 +1,21 @@
+{
+  "data": [
+    {
+      "type": "subscriptionOfferCodeCustomCodes",
+      "id": "occ-0001",
+      "attributes": {
+        "customCode": "MAYA",
+        "numberOfCodes": 25000,
+        "createdDate": "2026-10-01",
+        "active": true
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/subscriptionOfferCodeCustomCodes/occ-0001"
+      }
+    }
+  ],
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/subscriptionOfferCodes/oc-0001/customCodes"
+  },
+  "meta": { "paging": { "total": 1, "limit": 50 } }
+}
